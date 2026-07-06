@@ -64,10 +64,11 @@ typedef struct {
 
 // Funções
 
-
+//Funções para leitura de arquivos de configuração e personagens
 int ler_configuracao(char diretorio[], tJogo *jogo);
 int ler_personagens(char diretorio[], tPersonagens *personagens);
 
+//Inicialização do jogo, aliens e jogador
 void inicializar_jogo(tJogo *jogo);
 void inicializar_aliens(tJogo *jogo, int numAliens, int tipoFileira1, int tipoFileira2);
 void inicializar_jogador(tJogo *jogo);
@@ -75,11 +76,13 @@ void inicializar_jogador(tJogo *jogo);
 void imprimir_jogo(tJogo *jogo);
 void executar_partida(tJogo *jogo);
 
+//Movimentos
 void processar_comando(tJogo *jogo, char comando);
 void mover_aliens(tJogo *jogo);
 void alien_atirar(tJogo *jogo);
 void mover_tiros(tJogo *jogo);
 
+//Verificação de colisões
 void verificar_colisao_tiro_jogador(tJogo *jogo);
 void verificar_colisao_tiros_inimigos(tJogo *jogo);
 
@@ -89,9 +92,13 @@ void inicializar_tiros(tJogo *jogo);
 void inicializar_mapa_calor(tJogo *jogo);
 
 void limpar_mapa(char mapa[ALTURA][LARGURA]);
+
+//Desenhos
 void desenhar_sprite(char mapa[ALTURA][LARGURA], int centroX, int topoY, char sprite[2][4]);
 void desenhar_jogador(char mapa[ALTURA][LARGURA], tJogo *jogo);
 void desenhar_aliens(char mapa[ALTURA][LARGURA], tJogo *jogo);
+
+
 void imprimir_matriz(char mapa[ALTURA][LARGURA]);
 
 void desenhar_tiros(char mapa[ALTURA][LARGURA], tJogo *jogo);
@@ -140,6 +147,7 @@ int main(int argc, char *argv[]) {
 }
 
 
+
 int ler_configuracao(char diretorio[], tJogo *jogo) {
     FILE *arquivo;
     char caminho[TAM_CAMINHO + 50];
@@ -167,6 +175,7 @@ int ler_configuracao(char diretorio[], tJogo *jogo) {
 
     return 1;
 }
+
 
 int ler_personagens(char diretorio[], tPersonagens *personagens) {
     FILE *arquivo;
@@ -322,6 +331,7 @@ void desenhar_jogador(char mapa[ALTURA][LARGURA], tJogo *jogo) {
     }
 }
 
+
 void desenhar_aliens(char mapa[ALTURA][LARGURA], tJogo *jogo) {
     int i;
 
@@ -385,7 +395,7 @@ void imprimir_jogo(tJogo *jogo) {
     imprimir_matriz(mapa);
 }
 
-// a == esquerda, s == parado, d == direita
+// a == esquerda, s == parado, d == direita, ' ' == Atirar
 void processar_comando(tJogo *jogo, char comando) {
     if (comando == 'a') {
         if (jogo->jogador.x > 1) {
@@ -406,7 +416,8 @@ void processar_comando(tJogo *jogo, char comando) {
     }
 }
 
-//Lembrar de chamar todas as funções necessárias nesse void.
+
+//Chamar todas as funções necessárias nesse void.
 void executar_partida(tJogo *jogo) {
     char comando;
     int lidos;
@@ -449,6 +460,8 @@ void executar_partida(tJogo *jogo) {
         
     }
 }
+
+
 void mover_tiros(tJogo *jogo) {
     int i;
 
@@ -475,6 +488,7 @@ void mover_tiros(tJogo *jogo) {
     }
 }
 
+
 void desenhar_tiros(char mapa[ALTURA][LARGURA], tJogo *jogo) {
     int i;
     int x, y;
@@ -499,6 +513,7 @@ void desenhar_tiros(char mapa[ALTURA][LARGURA], tJogo *jogo) {
         }
     }
 }
+
 
 void mover_aliens(tJogo *jogo) {
     int i;
@@ -530,6 +545,7 @@ void mover_aliens(tJogo *jogo) {
         }
     }
 }
+
 
 int contar_tiros_inimigos_ativos(tJogo *jogo) {
     int i;
